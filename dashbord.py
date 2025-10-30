@@ -38,18 +38,34 @@ col1.plotly_chart(graficoUnidade, use_container_width=True)
 
 consultasTipo = opcoesFiltro.groupby("tipoconsulta").size().reset_index(name="Total")
 
-graficoTipo = px.bar(
+graficoTipo = px.pie(
     consultasTipo,
-    x = "Total",
-    y = "tipoconsulta",
+    names = "tipoconsulta",
+    values = "Total",
     color = "tipoconsulta",
     title = f"Consulta por especialidade",
-    text ="Total"
+    hole=0.4
 )
 
 
-graficoTipo.update_layout(xaxis_title="Total Consultas",yaxis_title="Tipo Consultas")
 col2.plotly_chart(graficoTipo, use_container_width=True)
+
+consultasFaturamento = opcoesFiltro.groupby("unidade")["retornodaconsulta"].mean().reset_index(name="Media Da Consulta")
+
+graficoFaturamento = px.bar(
+    consultasFaturamento,
+    x = "unidade",
+    y = "Media Da Consulta",
+    color = "unidade",
+    title = f"Numero Da Media Da Consulta Por Unidade ({opcaoData})",
+    text ="Media Da Consulta"
+)
+
+graficoUnidade.update_layout(xaxis_title="Unidade",yaxis_title="Media Do Faturamento")
+col1.plotly_chart(graficoUnidade, use_container_width=True)
+
 
 st.subheader(f"Registros : {opcaoUnidade}")
 st.dataframe(opcoesFiltro, use_container_width=True)
+
+# Grafico De Pizza 
